@@ -1,3 +1,44 @@
+/* ====== STATUS CARDS ====== */
+.status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--spacing-lg);
+    margin-top: var(--spacing-lg);
+}
+
+.status-card {
+    background: #fff;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadowr-sm);
+    padding: var(--spacing-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: box-shadow var(--transition-fast);
+}
+.status-card:hover {
+    box-shadow: var(--shadowr-md);
+}
+
+.status-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.status-number {
+    font-size: 2rem;
+    color: var(--sidebar-brand-blue);
+    font-weight: bold;
+    margin-bottom: var(--spacing-x5);
+}
+
+.status-label {
+    font-size: 1rem;
+    color: var(--text-primary);
+    opacity: 0.8;
+}
 :root
 {
     /*colores principales */
@@ -17,7 +58,9 @@
 
     --br-primary: #a0664b;
     --br-second: #452c50;
-    --bg-light: #1e6824;
+    --bg-light: #FFFFFF;
+    --sidebar-brand-blue: #0043A4;
+    --sidebar-border: #e0e0e0;
 
     /*ESPACIADO*/
 
@@ -43,9 +86,9 @@
     --transition-fast: 0.2s ease;
     --transition-normal: 0.2s ease;
     --transition-slow: 0.2s ease;
+}
 
-
-    /*configuracion base*/
+ /*configuracion base*/
 
 
     *{
@@ -56,7 +99,7 @@
 
     body{
         font-family: 'Arial', sans-serif;
-        background-color: var(--bg-secundary);
+        background-color: var(--bg-secund);
         color: var(--text-primary);
         line-height: 1.6;
 
@@ -78,7 +121,7 @@
     }
 
     .header-content{
-        max-width: 1200;
+        max-width: auto;
         margin: 0 auto;
         padding: var(--spacing-md);
         display: flex;
@@ -119,10 +162,9 @@
     /*slide de  navegacion*/
 
     .main-container{
-        margin-top: 700px;
+        margin-top: 70px;
         display: flex;
-        min-height: calc(1000vh - 70px)
-
+        min-height: calc(1000vh - 70px);
     }
 
 
@@ -131,39 +173,67 @@
         background-color: var(--bg-light);
         position: fixed;
         left: 0;
-        top: 70px;
+        top: 100px;
         bottom: 0;
         overflow-y: auto;
         transition: transform var(--transition-normal);
+        border-right: 1px solid var(--sidebar-border);
+        font-family: Arial, sans-serif;
     }
 
     .nav-list{
         list-style: none;
+        padding: 0;
+        margin: 0;
     }
 
 
     .nav-item{
-        border-bottom: 1px solid rgba(255,255,255,0.1);
+        /* Borde inferior eliminado */
     }
 
     .nav-link{
         display: flex;
         align-items: center;
         padding: var(--spacing-md);
-        color: #ecf0f1;
+        color: var(--sidebar-brand-blue);
         text-decoration: none;
         transition: all var(--transition-normal);
+        font-family: Arial, sans-serif;
+        font-size: 1rem;
+        background: none;
+        border-radius: var(--border-radius);
     }
 
     .nav-link:hover{
-        background-color: rgba(255,255,255,0.1);
-        transform: translate(5px);
+        background-color: rgba(0,67,164,0.08);
+        color: var(--sidebar-brand-blue);
+        transform: translateX(5px);
+    }
+
+    .nav-link .icon {
+        margin-right: 10px;
+        font-size: 1.2em;
+        color: var(--sidebar-brand-blue);
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .nav-link.active, .nav-link.active:hover {
+        background-color: var(--sidebar-brand-blue);
+        color: #fff;
+        border-radius: var(--border-radius);
+        font-weight: bold;
+    }
+    .nav-link.active .icon {
+        color: #fff;
     }
 
     .main-content{
         margin-left: 250px;
         flex: 1;
         padding: var(--spacing-lg);
+        display: block;
     }
 
     .content-header{
@@ -182,7 +252,10 @@
     }
 
 
-}
+
+
+
+
 
 
 
